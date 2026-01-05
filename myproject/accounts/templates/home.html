@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>home</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'accounts/css/style.css' %}">
+</head>
+<body>
+    <form action="" method='POST'>
+        {% csrf_token %}
+        <h1>Home page</h1>
+       <div id="parent">
+         <div id="uname">
+             <label for="username">Username:</label>
+             <input type="text" name="username" id="username" placeholder="enter your name" required>
+            </div>
+            <br>
+            <div>
+            <label for="password">Password:</label>
+            <input type="password" name="password" id="password" placeholder="enter your password" required>
+            <br>
+        </div>
+        <div id="btn">
+            <input type="submit" value="signup" id="button">
+        </div>
+       </div>
+            {% if message %}
+                <p style="color:red;">{{ message }}</p>
+
+                <!-- Dynamic Anchor Tag -->
+                    <div id="login_parent">
+                        <button id="login">
+                            <a href="{% url 'login' %}">Go to Login</a>
+                        </button>
+                    </div>
+            {% endif %}
+
+    </form>
+</body>
+</html>
